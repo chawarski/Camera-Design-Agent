@@ -19,20 +19,31 @@ def main():
         embedder.make_vectors()
 
     if False:
+        # Slice document, separating it into images of tables and non-table text
         slicer = Slicer(page_start=0, page_end=335)
         slicer.slice_document()
 
-    if False:
+    if True:
+        # Answer query
         text_retriever = TextRetriever(embed_model=config["text_retriever"]["embed_model"],
                                        chat_model=config["text_retriever"]["chat_model"],
                                        k=config["text_retriever"]["k"]
                                        )
-        question = "Is Virtual Serial Port Driver installed?"
-        print("A:" + text_retriever.answer(question))
+        question = "What is the Sensor Size of M1940?"
+        print("A:" + text_retriever.answer(question, True))
 
-    if True:
+    if False:
+        # Convert Table Images to json and linearize to Table Data text
+        # ! Takes a very long time
         table_parser = TableParser()
         table_parser.parse_tables()
+
+    if False:
+        # Slice and Embed Table Data
+        slicer = Slicer(page_start=0, page_end=335)
+        slicer.slice_json()
+        embedder = TextEmbedder(embed_model=config["embed"]["model"])
+        embedder.make_table_vectors()
 
 if __name__ == "__main__":
     main()

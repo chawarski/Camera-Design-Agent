@@ -10,3 +10,4 @@
 - Phi4-mini-reasoning was not able to identify and reject gibberish questions.
 - Learned about VRAM head-room. we want to pick one model that will be best for most tasks and keep it in memory for the pipeline. Excluding the chunk/index. Use model-keep alive to keep the model in memory and avoid cold-starts.
 - multi-user? and grow context, swappability loose-coupling, seperate langchain.py
+- After the tables are parsed into JSON, we want to linearize the data, making sentences out of the key:value pairs.

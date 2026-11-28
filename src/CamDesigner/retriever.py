@@ -1,11 +1,6 @@
 import numpy as np
 import ollama
-# from pydantic import BaseModel
 from pathlib import Path
-
-# class ExtractedSpec(BaseModel):
-#     context: str
-#     justification: str
 
 class TextRetriever:
     def __init__(self, embed_model: str = "nomic-embed-text", chat_model: str = "llama3.2", k: int = 3):
@@ -30,11 +25,14 @@ class TextRetriever:
         return [chunks[i] for i in top if scores[i] > 0.35]
 
 
-    def answer(self, question: str) -> str:
+    def answer(self, question: str, table_data: bool = False) -> str:
         '''RAG. Retrieves context based on question and propmts LLM for answer.
         Returns LLM answer string.'''
         print('..answering')
-        npz_dir = Path(__file__).resolve().parents[3] / "doc_text_embedded.npz" 
+        if table_data:
+            npz_dir = Path(__file__).resolve().parents[3] / "doc_tables_embedded.npz" 
+        else:
+            npz_dir = Path(__file__).resolve().parents[3] / "doc_text_embedded.npz" 
         with np.load(npz_dir, allow_pickle=False) as index:
                 vectors = index["vectors"]
                 chunks = index["chunks"]

@@ -47,4 +47,22 @@ class TextEmbedder:
                 chunks=np.asarray(chunks, dtype=np.str_),
             )
 
+    def make_table_vectors(self):
+        '''Takes txt file which contains linearized strings of all tables in document.
+        Chunks the text by line and embedds it and saves it to a local .npz Vector DB.
+        '''
+        text_path = Path(__file__).resolve().parents[3] / "table_text.txt"
+        with open(text_path, "r", encoding="utf-8") as file:
+            lines = file.readlines()
+
+        print('..embedding table data')
+        vectors = np.array([self.embed(line) for line in lines])
+
+        print("..saving embedded data")
+        npz_path = Path(__file__).resolve().parents[3] / "doc_tables_embedded.npz"     
+        np.savez_compressed(
+                npz_path,
+                vectors=vectors,
+                chunks=np.asarray(lines, dtype=np.str_),
+            )
 

@@ -59,15 +59,15 @@ def route(question: str) -> RouteDecision:
         <output>{"route": "reject"}</output>
         </example>
         </examples>"""
-    prompt = (
-        "You are routing a query for a technical manual. \n"
-        "Depending on the details of the question, the answer context will come from text chunks or from table data. \n"
-        "You need to choose from two options: \n" 
-        " 1. TABLE DATA: containing specifications, dimensions, resolutions, connections, standards, compliances \n"
-        " 2. TEXT CHUNKS: containing marketing info, use case explanations, instructions, feature overview, manufacturer recommendations.\n"
-        " Choose 1 or 2 based on the question and write 1 or 2 in the CONTEXT Field in the format.\n"
-        " Write a one sentence summary of the decision and put it in the JUSTIFICATION Field in the format. \n"
-    )
+    # prompt = (
+    #     "You are routing a query for a technical manual. \n"
+    #     "Depending on the details of the question, the answer context will come from text chunks or from table data. \n"
+    #     "You need to choose from two options: \n" 
+    #     " 1. TABLE DATA: containing specifications, dimensions, resolutions, connections, standards, compliances \n"
+    #     " 2. TEXT CHUNKS: containing marketing info, use case explanations, instructions, feature overview, manufacturer recommendations.\n"
+    #     " Choose 1 or 2 based on the question and write 1 or 2 in the CONTEXT Field in the format.\n"
+    #     " Write a one sentence summary of the decision and put it in the JUSTIFICATION Field in the format. \n"
+    # )
     reply = ollama.chat(
         model=CHAT_MODEL, 
         messages=[

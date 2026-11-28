@@ -126,5 +126,33 @@ class Slicer:
             json.dump(data, file, indent=2, ensure_ascii=False)
         print("Saved doc_text_toc_sliced.json")
 
+    def slice_json(self):
+        json_path = Path(__file__).resolve().parents[3] / "table_data.json"
+        text_path = Path(__file__).resolve().parents[3] / "table_text.txt"
+        with open(json_path, "r", encoding="utf-8") as file:
+            tables = json.load(file)["tables"]
+        lines = []
+        for table in tables:
+        # if True:
+        #     table = tables[10]
+            for row in table["data"]["rows"]:
+                line = str(table["name"]) + " | " + str(table["data"]["table_title"]) + " | "
+                for column, cell in enumerate(row):
+                    try:
+                        line += str(table["data"]["headers"][column]).replace("\n", " ") + ": " + str(cell).replace("\n", " ") + " "
+                    except:
+                        line += "####"
+                line += "\n"
+                lines.append(line)
+
+        with open(text_path, "a", encoding="utf-8") as file:
+            file.writelines(lines)
+            
+            
+            
+
+            
+        
+
 
 
